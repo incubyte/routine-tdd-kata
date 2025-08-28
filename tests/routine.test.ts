@@ -7,18 +7,18 @@ describe("Routine", () => {
     expect(activity).toBe('No Activity');
   })
 
-  it("should display 'Do Exercise' when time is between 6:00 and 6:59", () => {
-    const activity = Routine.activityAt('6:30');
+  it.each(['6:30', '6:00', '6:59'])("should display 'Do Exercise' when time is between 6:00 and 6:59", (time: string) => {
+    const activity = Routine.activityAt(time);
     expect(activity).toBe('Do Exercise');
   })
 
-  it("should display 'Read and Study' when the time is between 7:00 and 7:59", () => {
-    const activity = Routine.activityAt('7:15');
+  it.each(['7:15', '7:00', '7:59'])("should display 'Read and Study' when the time is between 7:00 and 7:59", (time: string) => {
+    const activity = Routine.activityAt(time);
     expect(activity).toBe('Read and Study');
   })
 
-  it("should display 'Have Breakfast' when the time is between 8:00 and 8:59", () => {
-    const activity = Routine.activityAt('8:30');
-    expect(activity).toBe('Do Exercise');
+  it.each(['8:30', '8:00', '8:59'])("should display 'Have Breakfast' when the time is between 8:00 and 8:59", (time: string) => {
+    const activity = Routine.activityAt(time);
+    expect(activity).toBe('Have Breakfast');
   })
 })
